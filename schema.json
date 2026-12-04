@@ -1,0 +1,143 @@
+{
+  "types": {
+    "issue": {
+      "label": "Issue",
+      "fields": "date title type1 company name part description target status",
+      "columns": "date title type1 company name part status",
+      "features": [
+        "logs",
+        "actions",
+        "files"
+      ],
+      "sort": "date name company"
+    },
+    "org": {
+      "label": "Org Chg",
+      "fields": "date company from description remark",
+      "columns": "date company from description",
+      "features": [
+        "files"
+      ],
+      "sort": "date company from"
+    },
+    "leave": {
+      "label": "Leave & Travel",
+      "fields": "date name type2 start end remark",
+      "columns": "date name type2 start end remark",
+      "features": [],
+      "sort": "date name"
+    },
+    "minutes": {
+      "label": "Minutes",
+      "fields": "date title type1 company name minutes",
+      "columns": "date title type1 company name",
+      "features": [
+        "files",
+        "actions"
+      ],
+      "sort": "date title name"
+    },
+    "action": {
+      "label": "Action",
+      "fields": "date title action status",
+      "columns": "date title action status",
+      "features": [],
+      "sort": "date title"
+    },
+    "reference": {
+      "label": "Reference",
+      "fields": "date title description",
+      "columns": "date title description",
+      "features": [
+        "files",
+        "actions"
+      ],
+      "sort": "date title"
+    }
+  },
+  "labels": {
+    "date": "Date",
+    "title": "Title",
+    "type1": "Type1",
+    "company": "Company",
+    "name": "Name",
+    "part": "Part Number",
+    "description": "Description",
+    "target": "Target",
+    "status": "Status",
+    "from": "From",
+    "type2": "Type2",
+    "start": "Start Date",
+    "end": "End Date",
+    "remark": "Remark",
+    "minutes": "Minutes",
+    "action": "Action"
+  },
+  "lookups": {
+    "type1": [
+      "Admin",
+      "Assessment",
+      "FAI",
+      "RFQ",
+      "PRA",
+      "Recovery",
+      "Development",
+      "others"
+    ],
+    "status": [
+      "Open",
+      "Working",
+      "Close",
+      "cancel",
+      "parking"
+    ],
+    "type2": [
+      "Leave",
+      "Sick",
+      "Travel",
+      "others"
+    ]
+  },
+  "reports": [
+    [
+      "Open Issue",
+      "issue",
+      true
+    ],
+    [
+      "Open Action",
+      "action",
+      true
+    ],
+    [
+      "All Issue",
+      "issue",
+      false
+    ],
+    [
+      "All Action",
+      "action",
+      false
+    ],
+    [
+      "All Org & Chg",
+      "org",
+      false
+    ],
+    [
+      "All Leave & Travel",
+      "leave",
+      false
+    ],
+    [
+      "All Minutes",
+      "minutes",
+      false
+    ],
+    [
+      "All Reference",
+      "reference",
+      false
+    ]
+  ]
+}

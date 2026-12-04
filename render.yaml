@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: daily-work-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /

@@ -1,0 +1,5 @@
+data/
+initial-records.json
+*.sqlite*
+__pycache__/
+.env

@@ -1,3 +1,3 @@
 # Daily Work Database demo
 
-A public, empty demonstration configured for Render Free in Singapore. Use invented records only.
+Free Render Blueprint in Singapore. The public demo starts empty and is for invented records only.
