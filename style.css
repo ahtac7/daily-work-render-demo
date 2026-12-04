@@ -72,10 +72,10 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:#faf6f8}tbody tr[data
 #count{margin-bottom:10px}
 .resize-column{display:none}
 @media screen and (min-width:731px){
- #grid table{table-layout:fixed;width:var(--column-total,100%)}
- #grid col{width:var(--column-width,auto)}
- #grid th{position:relative;padding-right:14px}
- #grid .resize-column{display:block;position:absolute;inset:0 0 0 auto;width:12px;cursor:col-resize;touch-action:none}
+ #grid table,.child-grid table{table-layout:fixed;width:var(--column-total,100%)}
+ #grid col,.child-grid col{width:var(--column-width,auto)}
+ #grid th,.child-grid th{position:relative;padding-right:14px}
+ #grid .resize-column,.child-grid .resize-column{display:block;position:absolute;inset:0 0 0 auto;width:12px;cursor:col-resize;touch-action:none}
  .resize-column::after{content:"";position:absolute;right:3px;top:22%;bottom:22%;border-right:1px solid #baa8b4}
  .resize-column:hover,.resize-column:focus-visible{background:#e8dbe4}
 }
