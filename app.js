@@ -115,9 +115,7 @@ function saveReportLayout() {
   try { localStorage.setItem('dailywork-layout-' + activeReport, JSON.stringify(reportLayout())) } catch {}
 }
 
-function applyReportLayout() {
-  const { columns } = reportLayout()
-  const grid = byId('#grid')
+function applyColumnWidths(grid, { columns }) {
   const table = grid.querySelector('table')
   if (!table) return
   if (columns.length) table.style.setProperty('--column-total', columns.reduce((a, b) => a + b, 0) + 'px')
@@ -127,15 +125,15 @@ function applyReportLayout() {
   })
 }
 
-function resizeColumns(grid) {
+function resizeColumns(grid, getLayout, saveLayout) {
   let drag
   const getWidths = () => [...grid.querySelectorAll('th')].map(th =>
     Math.max(64, Math.round(th.getBoundingClientRect().width)))
   const resize = (widths, index, change) => {
     const columns = [...widths]
     columns[index] = Math.max(64, columns[index] + change)
-    reportLayout().columns = columns
-    applyReportLayout()
+    getLayout().columns = columns
+    applyColumnWidths(grid, getLayout())
   }
   grid.onpointerdown = event => {
     const handle = event.target.closest('[data-resize]')
@@ -156,7 +154,7 @@ function resizeColumns(grid) {
   }
   grid.onlostpointercapture = event => {
     if (drag?.pointer !== event.pointerId) return
-    if (drag.changed) saveReportLayout()
+    if (drag.changed) saveLayout()
     drag = undefined
   }
   grid.onkeydown = event => {
@@ -164,7 +162,13 @@ function resizeColumns(grid) {
     if (!handle || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
     event.preventDefault()
     resize(getWidths(), Number(handle.dataset.resize), event.key === 'ArrowRight' ? 16 : -16)
-    saveReportLayout()
+    saveLayout()
+  }
+  grid.ondblclick = event => {
+    if (!event.target.closest('[data-resize]')) return
+    getLayout().columns = []
+    applyColumnWidths(grid, getLayout())
+    saveLayout()
   }
 }
 
@@ -179,7 +183,7 @@ function renderRows() {
       const open = index === 1 ? `<button class="row-link" aria-label="Open ${html(row[key] || row.date)}">${value}</button>` : value
       return `<td data-label="${labels[key]}">${key === 'status' && row[key] ? badge(row[key]) : `<span class="cell-value">${open}</span>`}</td>`
     }).join('') + '</tr>').join('') + '</tbody></table>' : '<p class="empty">No matching records.</p>'
-  applyReportLayout()
+  applyColumnWidths(byId('#grid'), reportLayout())
   byId('#mobile-sort').value = sortKey
   byId('#sort-direction').textContent = descending ? '↓' : '↑'
 }
@@ -233,13 +237,7 @@ function showReport() {
     const id = event.target.closest('[data-id]')?.dataset.id
     if (id) openRecord(id)
   }
-  resizeColumns(byId('#grid'))
-  byId('#grid').ondblclick = event => {
-    if (!event.target.closest('[data-resize]')) return
-    reportLayout().columns = []
-    applyReportLayout()
-    saveReportLayout()
-  }
+  resizeColumns(byId('#grid'), reportLayout, saveReportLayout)
   byId('#excel').onclick = () => downloadExcel(false)
   byId('#pdf').onclick = () => window.print()
   byId('#new').onclick = () => showForm({ kind })
@@ -282,8 +280,8 @@ function inputField(key, entry, requiredKey) {
 function entryTable(id, heading, label, columns) {
   return `<section class="panel child-section"><div class="section-heading"><h2>${heading}</h2>
     <button type="button" class="basic no-print" id="add-${id}">${label}</button></div>
-    <div class="child-grid"><table class="entry-table" aria-label="${heading}"><thead><tr>
-      ${columns.map(column => `<th scope="col">${column}</th>`).join('')}
+    <div class="child-grid"><table class="entry-table" aria-label="${heading}"><colgroup>${columns.map(() => '<col>').join('')}</colgroup><thead><tr>
+      ${columns.map((column, index) => `<th scope="col">${column}<button type="button" class="resize-column" data-resize="${index}" aria-label="Resize ${column} column. Use left and right arrow keys."></button></th>`).join('')}
     </tr></thead><tbody id="${id}-rows"></tbody></table></div></section>`
 }
 
@@ -293,6 +291,18 @@ function setupEntries(form, kind, saved, pending) {
   const dialog = byId('#entry-dialog')
   const editor = dialog.querySelector('form')
   const rows = byId('#' + kind + '-rows')
+  const grid = rows.closest('.child-grid')
+  const key = 'dailywork-entry-layout-' + kind
+  const layout = { columns: [] }
+  try {
+    const savedWidths = JSON.parse(localStorage.getItem(key))
+    if (Array.isArray(savedWidths) && savedWidths.length === grid.querySelectorAll('th').length &&
+        savedWidths.every(width => Number.isInteger(width) && width >= 64)) layout.columns = savedWidths
+  } catch {}
+  resizeColumns(grid, () => layout, () => {
+    try { localStorage.setItem(key, JSON.stringify(layout.columns)) } catch {}
+  })
+  applyColumnWidths(grid, layout)
   const render = () => {
     rows.innerHTML = [...saved, ...pending].map((item, index) => {
       const queued = index >= saved.length
