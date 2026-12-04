@@ -113,13 +113,26 @@ button.basic.danger{color:#922d38;border-color:#d8afb4}
 button.basic.danger:hover{background:#fff1f2}
 
 @media screen and (max-width:730px){
- :root{font-size:14px}
- main{padding:10px 12px}
- h1{font-size:1.45rem;margin-bottom:6px}
- .summary{margin-bottom:12px}
- .toolbar{gap:5px;margin-bottom:8px}
- .toolbar button,.toolbar select{min-height:38px;padding:5px 7px}
- #grid tbody tr{padding:4px 8px}
- #grid td{grid-template-columns:minmax(76px,28%) minmax(0,1fr);padding:1px 0}
- #record .panel{padding:8px 9px}
+ :root{font-size:13px}
+ .mast{height:44px;gap:6px}
+ main{padding:8px 10px}
+ h1{font-size:1.4rem;margin-bottom:3px}
+ .summary,#count{margin-bottom:5px}
+ .toolbar{gap:4px;margin-bottom:6px}
+ .toolbar button,.toolbar select{min-height:34px;padding:4px 6px}
+ #grid tbody tr{
+   display:grid;
+   grid-template-columns:repeat(2,minmax(0,1fr));
+   gap:3px 8px;
+   padding:5px 7px;
+   margin-bottom:4px;
+ }
+ #grid td{display:block;min-width:0;padding:0;line-height:1.2}
+ #grid td::before{display:block;font-size:.82rem;line-height:1.15}
+ #grid td[data-label="Title"],#grid td[data-label="Description"],
+ #grid td[data-label="Remark"],#grid td[data-label="Action"]{grid-column:1/-1}
+ #grid .badge{padding:0 4px}
+ #record .panel{padding:6px 8px;margin-bottom:6px}
+ #record .form-grid{gap:5px 8px}
+ #record label{gap:2px}
 }
